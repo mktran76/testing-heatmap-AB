@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>日本語リンクテスト</title>
+</head>
+<body>
+<h1>日本語リンクテスト (Japanese link test)</h1>
+<p>Test page for 内部リンクから一括取得 with Japanese URLs.</p>
+<ul>
+  <li><a href="テスト.html">1. Relative, raw Japanese</a></li>
+  <li><a href="%E3%83%86%E3%82%B9%E3%83%88.html">2. Relative, percent-encoded</a></li>
+  <li><a href="/testing-heatmap-AB/テスト.html">3. Root-relative, raw Japanese</a></li>
+  <li><a href="/testing-heatmap-AB/%E3%83%86%E3%82%B9%E3%83%88.html">4. Root-relative, percent-encoded</a></li>
+  <li><a href="https://mktran76.github.io/testing-heatmap-AB/テスト.html">5. Absolute, raw Japanese</a></li>
+  <li><a href="https://mktran76.github.io/testing-heatmap-AB/%E3%83%86%E3%82%B9%E3%83%88.html">6. Absolute, percent-encoded</a></li>
+  <li><a href="テスト.html?q=日本語">7. Raw Japanese query</a></li>
+  <li><a href="テスト.html?q=%E6%97%A5%E6%9C%AC%E8%AA%9E">8. Percent-encoded query</a></li>
+  <li><a href="テスト.html#見出し">9. Japanese fragment</a></li>
+</ul>
+</body>
+</html>
