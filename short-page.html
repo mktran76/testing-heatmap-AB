@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Short page (cannot scroll) - CHEFER</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/favicon.ico" rel="icon">
+    <!-- Begin Mieruca Embed Code -->
+    <script type="text/javascript" id="mierucajs">
+    window.__fid = window.__fid || [];__fid.push([659149184]);
+    (function() {
+    function mieruca(){if(typeof window.__fjsld != "undefined") return; window.__fjsld = 1; var fjs = document.createElement('script'); fjs.type = 'text/javascript'; fjs.async = true; fjs.id = "fjssync"; var timestamp = new Date;fjs.src = ('https:' == document.location.protocol ? 'https' : 'http') + '://hm.mieru-ca.com/service/js/mieruca-hm.js?v='+ timestamp.getTime(); var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(fjs, x); };
+    setTimeout(mieruca, 500); document.readyState != "complete" ? (window.attachEvent ? window.attachEvent("onload", mieruca) : window.addEventListener("load", mieruca, false)) : mieruca();
+    })();
+    </script>
+    <!-- End Mieruca Embed Code -->
+    <!-- Mieruca Optimize Tag -->
+    <script type="text/javascript" id="mierucaOptimizejs">
+    window.__optimizeid = window.__optimizeid || [];__optimizeid.push([1484932387]);
+    (function () {var fjs = document.createElement('script');fjs.type = 'text/javascript';
+    fjs.async = true;fjs.id = "fjssync";var timestamp = new Date;fjs.src = 'https://opt.mieru-ca.com/service/js/mieruca-optimize.js?v=' + timestamp.getTime();
+    var x = document.getElementsByTagName('script')[0];x.parentNode.insertBefore(fjs, x);})();
+    </script>
+    <!-- End Mieruca Optimize Tag -->
+    <style>
+        /* Keep the page shorter than any window (SP 390x844 included) so it cannot scroll:
+           scrollHeight = innerHeight, max scrollTop = 0. No overflow:hidden (that would be another case). */
+        html, body { margin: 0; padding: 0; }
+        body { font: 16px/1.5 Poppins, Arial, sans-serif; color: #222; background: #fafafa; }
+        main { max-width: 560px; margin: 0 auto; padding: 24px 16px; }
+        h1 { font-size: 22px; margin: 0 0 8px; }
+        p { margin: 0 0 12px; }
+        button { font: inherit; padding: 6px 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Short page</h1>
+        <p>This page is shorter than the window, so it cannot scroll. A "show by scroll %" popup must never show here, whatever its setting (OPT-9454).</p>
+        <p><button type="button" id="fire-scroll">Fire a scroll event</button> (sends a <code>scroll</code> event without moving the page)</p>
+    </main>
+
+    <script>
+    /* Extra check: some pages get scroll events without moving (zoom, resize, scripts).
+       The rule must still not fire, because max scrollTop is 0. */
+    document.getElementById('fire-scroll').addEventListener('click', function () {
+        window.dispatchEvent(new Event('scroll'));
+        document.dispatchEvent(new Event('scroll'));
+    });
+    </script>
+
+    <script>
+    /* Manual-test helper: open short-page.html?debug=1 to see the numbers the scroll % popup rule uses. */
+    (function () {
+        if (!/[?&]debug=1/.test(location.search)) return;
+        var box = document.createElement('pre');
+        box.id = 'scroll-debug';
+        box.style.cssText = 'position:fixed;right:8px;bottom:8px;z-index:2147483647;margin:0;padding:8px 10px;background:rgba(0,0,0,.82);color:#9f9;font:12px/1.45 Consolas,monospace;border-radius:6px;pointer-events:none';
+        var scrollEvents = 0;
+        function update() {
+            var h = document.documentElement.scrollHeight, vh = window.innerHeight;
+            var st = Math.floor(window.pageYOffset || document.documentElement.scrollTop || 0);
+            var max = h - vh, limit = h > 0 ? max / h * 100 : 0;
+            box.textContent = 'H (scrollHeight) ' + h + '\nvh (innerHeight)  ' + vh + '\nmax scrollTop     ' + max +
+                '\nlimit % = max/H   ' + limit.toFixed(1) + '%\nscrollTop         ' + st +
+                '\nscroll events     ' + scrollEvents +
+                '\ncan scroll?       ' + (max > 0 ? 'YES (page too tall for this window)' : 'no');
+        }
+        document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(box); update(); });
+        window.addEventListener('load', update);
+        window.addEventListener('scroll', function () { scrollEvents++; update(); }, {passive: true});
+        window.addEventListener('resize', update);
+        setInterval(update, 1000);
+    })();
+    </script>
+</body>
+</html>
